@@ -1,0 +1,170 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Verible Test",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "/usr/bin/python3.11",
+            "program": "${workspaceFolder}/test/verible_test.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/bazel-bin:+:$PYTHONPATH}",
+                // "LD_LIBRARY_PATH": "/tools/cadence/ic/23.10.130/tools/TPtools/libstdc++/lib64:+:$LD_LIBRARY_PATH}"
+            }
+        },
+        {
+            "name": "Python Verible Example",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "/usr/bin/python3.11",
+            "program": "${workspaceFolder}/example/verible_example.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/bazel-bin:+:$PYTHONPATH}",
+                // "LD_LIBRARY_PATH": "/tools/cadence/ic/23.10.130/tools/TPtools/libstdc++/lib64:+:$LD_LIBRARY_PATH}"
+            }
+        },
+        {
+            "name": "Python Verible VanHalen Build",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "/usr/bin/python3.11",
+            "program": "${workspaceFolder}/example/veribleModule.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/bazel-bin:+:$PYTHONPATH}",
+                // "LD_LIBRARY_PATH": "/tools/cadence/ic/23.10.130/tools/TPtools/libstdc++/lib64:+:$LD_LIBRARY_PATH}"
+            }
+        },
+        {
+            "name": "Binary Debug Bazel VanHalen Module",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/usr/bin/python3.11", // <- binary path
+            "args": [
+                "${workspaceFolder}/example/veribleModule.py",
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "PYTHONPATH",
+                    "value": "${workspaceFolder}/bazel-bin"
+                }
+            ],
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow auto-loading GDB Python scripts (pretty-printers)",
+                    "text": "set auto-load python-scripts on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow auto-loading from any path (enables libstdc++ printers)",
+                    "text": "set auto-load safe-path /",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Improve STL printing",
+                    "text": "set print pretty on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Print derived objects",
+                    "text": "set print object on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Don't truncate containers/strings",
+                    "text": "set print elements 0",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Limit repeated element elision",
+                    "text": "set print repeats 0",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Disable pagination",
+                    "text": "set pagination off",
+                    "ignoreFailures": true
+                }
+            ],
+        },
+        {
+            "name": "Binary Debug Bazel Binary",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/usr/bin/python3.11", // <- binary path
+            "args": [
+                "${workspaceFolder}/test/verible_test.py",
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                // {
+                //     "name": "LD_LIBRARY_PATH",
+                //     "value": "/tools/cadence/ic/23.10.130/tools/TPtools/libstdc++/lib64:+:$LD_LIBRARY_PATH}"
+                // },
+                {
+                    "name": "PYTHONPATH",
+                    "value": "${workspaceFolder}/bazel-bin"
+                }
+            ],
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow auto-loading GDB Python scripts (pretty-printers)",
+                    "text": "set auto-load python-scripts on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow auto-loading from any path (enables libstdc++ printers)",
+                    "text": "set auto-load safe-path /",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Improve STL printing",
+                    "text": "set print pretty on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Print derived objects",
+                    "text": "set print object on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Don't truncate containers/strings",
+                    "text": "set print elements 0",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Limit repeated element elision",
+                    "text": "set print repeats 0",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Disable pagination",
+                    "text": "set pagination off",
+                    "ignoreFailures": true
+                }
+            ],
+            // "console": "integratedTerminal"
+        },
+    ],
+    "compounds": []
+}

@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Bazel Build Debug",
+            "type": "shell",
+            "command": "BAZEL_LINKOPTS=\"-static-libstdc++:-lm\" BAZEL_LINKLIBS=\"-l%:libstdc++.a\" bazelisk build --enable_bzlmod -c dbg --check_visibility=false //:py_verible_parser",
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Builds a Bazel target",
+        },
+    ]
+}

@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "name": "Linux",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/bazel-out/**",
+        "${workspaceFolder}/bazel-bin/**",
+        "/usr/include",
+        "/usr/local/include",
+        "/home/gmichael/.cache/bazel/_bazel_gmichael/**"
+      ],
+      "defines": [
+        "_DEBUG",
+        "UNICODE"
+      ],
+      "compilerPath": "g++",
+      "cStandard": "c11",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "linux-gcc-x64"
+    }
+  ],
+  "version": 4
+}

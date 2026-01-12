@@ -1,0 +1,65 @@
+load("@pybind11_bazel//:build_defs.bzl", "pybind_extension")
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+cc_library(
+    name = "verible_core",
+    deps = [
+        "@verible//verible/common/analysis:file-analyzer",
+        "@verible//verible/verilog/analysis:verilog-analyzer",
+        "@verible//verible/verilog/analysis:symbol-table",
+        "@verible//verible/verilog/CST:dimensions",
+        "@verible//verible/verilog/CST:verilog-nonterminals",
+        "@verible//verible/verilog/CST:verilog-tree-print",
+    ],
+    # Prefer static linking of transitive deps when possible
+    linkstatic = True,
+    visibility = ["//visibility:public"],    
+)
+
+pybind_extension(
+    name = "py_verible_parser",
+    srcs = [
+        "main.cpp",
+        "src/Modules.h",
+        "src/Configurations.h",
+        "src/SysVerilog.h",
+        "src/Parser.h",    
+        "src/configurationHelper.h",    
+        "src/Params.h",
+        "src/Ports.h",
+        "src/Dimensions.h",
+        "src/Wires.h",
+        "src/Assigns.h",
+        "src/utils.h",
+        "src/Instances.h",
+        "src/InstancePorts.h",
+    ],
+    copts = [
+        "-std=c++17", 
+        "-g",
+        "-I ./src"
+        # '-O2',
+    ],
+    linkopts = [
+        "-Wl,--as-needed",
+        "-static-libstdc++",
+        "-static-libgcc",
+        "-lm",
+    ],
+    deps = [":verible_core"],    
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "verible_lib",
+    data = [":py_verible_parser"],
+    imports = ["."],
+)
+
+py_test(
+    name = "verible_test",
+    srcs = ["verible_test.py"],
+    deps = [":verible_lib"],
+)
+
+
