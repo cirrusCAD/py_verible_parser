@@ -20,85 +20,85 @@ struct DimensionRange
 
 using Dimension = std::variant<std::string_view, size_t, DimensionRange>;
 
-static std::vector<Dimension> MaxDimensions(
-    const std::vector<Dimension> &first, const std::vector<Dimension>
-                                             &second);
+// static std::vector<Dimension> MaxDimensions(
+//     const std::vector<Dimension> &first, const std::vector<Dimension>
+//                                              &second);
 
-template <typename T, typename U>
-static Dimension MaxDimension(const T first, const U second)
-{
-    return first;
-}
+// template <typename T, typename U>
+// static Dimension MaxDimension(const T first, const U second)
+// {
+//     return first;
+// }
 
-// Returns the greater of the two given dimensions.
-template <>
-Dimension MaxDimension(const size_t first, const size_t second)
-{
-    return std::max(first, second);
-}
+// // Returns the greater of the two given dimensions.
+// template <>
+// Dimension MaxDimension(const size_t first, const size_t second)
+// {
+//     return std::max(first, second);
+// }
 
-// Returns a range that can fit the two given dimensions.
-template <>
-Dimension MaxDimension(const DimensionRange first,
-                       const DimensionRange second)
-{
-    int64_t max = std::max({first.msb, first.lsb, second.msb, second.lsb});
-    int64_t min = std::min({first.msb, first.lsb, second.msb, second.lsb});
-    if (first.msb >= first.lsb)
-    {
-        return DimensionRange{.msb = max, .lsb = min};
-    }
-    return DimensionRange{.msb = min, .lsb = max};
-}
+// // Returns a range that can fit the two given dimensions.
+// template <>
+// Dimension MaxDimension(const DimensionRange first,
+//                        const DimensionRange second)
+// {
+//     int64_t max = std::max({first.msb, first.lsb, second.msb, second.lsb});
+//     int64_t min = std::min({first.msb, first.lsb, second.msb, second.lsb});
+//     if (first.msb >= first.lsb)
+//     {
+//         return DimensionRange{.msb = max, .lsb = min};
+//     }
+//     return DimensionRange{.msb = min, .lsb = max};
+// }
 
-// Converts the first dimension to a DimensionRange, and then returns the
-// maximum of it and the given range.
-template <>
-Dimension MaxDimension(const size_t first, const DimensionRange second)
-{
+// // Converts the first dimension to a DimensionRange, and then returns the
+// // maximum of it and the given range.
+// template <>
+// Dimension MaxDimension(const size_t first, const DimensionRange second)
+// {
 
-    return MaxDimension(
-        DimensionRange{.msb = static_cast<int64_t>(first) - 1, .lsb = 0}, second);
-}
+//     return MaxDimension(
+//         DimensionRange{.msb = static_cast<int64_t>(first) - 1, .lsb = 0}, second);
+// }
 
-// Converts the second dimension to a DimensionRange, and then returns the
-// maximum of it and the given range.
-template <>
-Dimension MaxDimension(const DimensionRange first, const size_t second)
-{
+// // Converts the second dimension to a DimensionRange, and then returns the
+// // maximum of it and the given range.
+// template <>
+// Dimension MaxDimension(const DimensionRange first, const size_t second)
+// {
 
-    return MaxDimension(
-        first, DimensionRange{.msb = static_cast<int64_t>(second) - 1, .lsb = 0});
-}
+//     return MaxDimension(
+//         first, DimensionRange{.msb = static_cast<int64_t>(second) - 1, .lsb = 0});
+// }
 
-std::vector<Dimension> MaxDimensions(const std::vector<Dimension> &first,
-                                     const std::vector<Dimension> &second)
-{
-    if (first.empty() && second.size() == 1)
-        return second;
-    if (second.empty() && first.size() == 1)
-        return first;
-    if (first.size() != second.size())
-        LOG(ERROR) << "Mismatched dimensions";
-    std::vector<Dimension> dims;
-    auto it1 = first.begin(), it2 = second.begin();
-    while (it1 != first.end() && it2 != second.end())
-    {
-        const auto dims1 = *it1, dims2 = *it2;
-        std::visit(
-            [&](const auto d1)
-            {
-                std::visit(
-                    [&](const auto d2)
-                    { dims.push_back(MaxDimension(d1, d2)); },
-                    dims2);
-            },
-            dims1);
-        ++it1;
-        ++it2;
-    }
-    return dims;
-}
+// std::vector<Dimension> MaxDimensions(const std::vector<Dimension> &first,
+//                                      const std::vector<Dimension> &second)
+// {
+//     if (first.empty() && second.size() == 1)
+//         return second;
+//     if (second.empty() && first.size() == 1)
+//         return first;
+//     if (first.size() != second.size())
+//         LOG(ERROR) << "Mismatched dimensions";
+//     std::vector<Dimension> dims;
+//     auto it1 = first.begin(), it2 = second.begin();
+//     while (it1 != first.end() && it2 != second.end())
+//     {
+//         const auto dims1 = *it1, dims2 = *it2;
+//         std::visit(
+//             [&](const auto d1)
+//             {
+//                 std::visit(
+//                     [&](const auto d2)
+//                     { dims.push_back(MaxDimension(d1, d2)); },
+//                     dims2);
+//             },
+//             dims1);
+//         ++it1;
+//         ++it2;
+//     }
+//     return dims;
+// }
 
 std::ostream &operator<<(std::ostream &os, const DimensionRange range)
 {

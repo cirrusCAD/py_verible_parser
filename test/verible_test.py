@@ -10,7 +10,7 @@ testModule = '''
 module moduleTest
 #(
   parameter int Test = 4,  
-  parameter reg BUS_WIDTH[7:0] = 8'b1000,
+  parameter reg BUS_WIDTH [7:0] = 8'b1000,
   parameter DATA_WIDTH=64
 )
 (
@@ -20,7 +20,7 @@ module moduleTest
   wire [3:0] WireTest;
   assign WireTest[3] = A;
   assign A = WireTest[1];
-  sub u2( .in(WireTest[2]), .out(B) );
+  sub u2( .in(WireTest[2]), .out(B), .fail );
 endmodule
 '''
 
@@ -222,6 +222,7 @@ class Verilog_Config(unittest.TestCase):
       self.assertListEqual( config.defaultLib, ['lx6lib', 'lx4lib'] )
       self.assertListEqual( list(config.rules), ['lvl_dyn_1p08_1p32_to_1p5_5p0_nt8v', 'multi_core_tb.lx6_inst'] )
       self.assertListEqual( [rule.value for rule in config], ['tr065_crus_custom_ip.lvl_dyn_1p08_1p32_to_1p5_5p0_nt8v', 'lx6_config:config'] )
+
 
 if __name__ == '__main__':
   unittest.main()

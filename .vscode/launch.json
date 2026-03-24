@@ -59,43 +59,73 @@
             "MIMode": "gdb",
             "setupCommands": [
                 {
-                    "description": "Enable pretty-printing",
+                    "description": "Enable pretty-printing for STL",
                     "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Allow auto-loading GDB Python scripts (pretty-printers)",
-                    "text": "set auto-load python-scripts on",
-                    "ignoreFailures": true
-                },
-                {
-                    "description": "Allow auto-loading from any path (enables libstdc++ printers)",
-                    "text": "set auto-load safe-path /",
-                    "ignoreFailures": true
-                },
-                {
-                    "description": "Improve STL printing",
+                    "description": "Set print pretty",
                     "text": "set print pretty on",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Print derived objects",
+                    "description": "Set print object",
                     "text": "set print object on",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Don't truncate containers/strings",
+                    "description": "Set print static-members",
+                    "text": "set print static-members on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set print vtbl",
+                    "text": "set print vtbl on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set print demangle",
+                    "text": "set print demangle on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set demangle-style",
+                    "text": "set demangle-style gnu-v3",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Don't truncate strings",
                     "text": "set print elements 0",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Limit repeated element elision",
-                    "text": "set print repeats 0",
-                    "ignoreFailures": true
+                    "description": "Don't truncate arrays",
+                    "text": "set print array on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Show all array elements",
+                    "text": "set print array-indexes on",
+                    "ignoreFailures": false
                 },
                 {
                     "description": "Disable pagination",
                     "text": "set pagination off",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Enable auto-load of Python pretty-printers",
+                    "text": "set auto-load python-scripts on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set safe-path for auto-loading",
+                    "text": "set auto-load safe-path /",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Load libstdc++ pretty-printers",
+                    "text": "python import sys; sys.path.insert(0, '/usr/share/gcc-8/python'); from libstdcxx.v6.printers import register_libstdcxx_printers; register_libstdcxx_printers(None)",
                     "ignoreFailures": true
                 }
             ],
@@ -123,43 +153,73 @@
             "MIMode": "gdb",
             "setupCommands": [
                 {
-                    "description": "Enable pretty-printing",
+                    "description": "Enable pretty-printing for STL",
                     "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Allow auto-loading GDB Python scripts (pretty-printers)",
-                    "text": "set auto-load python-scripts on",
-                    "ignoreFailures": true
-                },
-                {
-                    "description": "Allow auto-loading from any path (enables libstdc++ printers)",
-                    "text": "set auto-load safe-path /",
-                    "ignoreFailures": true
-                },
-                {
-                    "description": "Improve STL printing",
+                    "description": "Set print pretty",
                     "text": "set print pretty on",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Print derived objects",
+                    "description": "Set print object",
                     "text": "set print object on",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Don't truncate containers/strings",
+                    "description": "Set print static-members",
+                    "text": "set print static-members on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set print vtbl",
+                    "text": "set print vtbl on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set print demangle",
+                    "text": "set print demangle on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set demangle-style",
+                    "text": "set demangle-style gnu-v3",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Don't truncate strings",
                     "text": "set print elements 0",
-                    "ignoreFailures": true
+                    "ignoreFailures": false
                 },
                 {
-                    "description": "Limit repeated element elision",
-                    "text": "set print repeats 0",
-                    "ignoreFailures": true
+                    "description": "Don't truncate arrays",
+                    "text": "set print array on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Show all array elements",
+                    "text": "set print array-indexes on",
+                    "ignoreFailures": false
                 },
                 {
                     "description": "Disable pagination",
                     "text": "set pagination off",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Enable auto-load of Python pretty-printers",
+                    "text": "set auto-load python-scripts on",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set safe-path for auto-loading",
+                    "text": "set auto-load safe-path /",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Load libstdc++ pretty-printers",
+                    "text": "python import sys; sys.path.insert(0, '/usr/share/gcc-8/python'); from libstdcxx.v6.printers import register_libstdcxx_printers; register_libstdcxx_printers(None)",
                     "ignoreFailures": true
                 }
             ],

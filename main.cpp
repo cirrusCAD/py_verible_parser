@@ -232,8 +232,10 @@ PYBIND11_MODULE(py_verible_parser, m)
 
   py::class_<Param>(m, "Param")
       .def_readonly("name", &Param::name)
-      .def_readonly("type", &Param::type)
-      .def_readonly("expr", &Param::expr)
+      .def_readonly("data_type", &Param::data_type)
+      .def_readonly("default_value", &Param::default_value)
+      .def_readonly("scope", &Param::scope)
+      .def_readonly("signedness", &Param::signedness)
       .def_readonly("packed_dimensions", &Param::packed_dimensions)
       .def_readonly("unpacked_dimensions", &Param::unpacked_dimensions)
       .def("__repr__", [](const Param &param)
@@ -245,25 +247,27 @@ PYBIND11_MODULE(py_verible_parser, m)
           py::pickle(
               [](const Param &p)
               {
-                return py::make_tuple(p.name, p.type, p.expr, p.packed_dimensions, p.unpacked_dimensions);
+                return py::make_tuple(p.name, p.data_type, p.scope, p.signedness, p.default_value, p.packed_dimensions, p.unpacked_dimensions);
               },
               [](py::tuple t)
               {
-                if (t.size() != 5)
+                if (t.size() != 7)
                   throw std::runtime_error("Invalid pickle state for Param");
                 Param param;
                 param.name = t[0].cast<std::string>();
-                param.type = t[1].cast<std::string>();
-                param.expr = t[2].cast<std::string>();
-                param.packed_dimensions = t[3].cast<std::vector<Dimension>>();
-                param.unpacked_dimensions = t[4].cast<std::vector<Dimension>>();
+                param.data_type = t[1].cast<std::string>();
+                param.default_value = t[2].cast<std::string>();
+                param.scope = t[3].cast<std::string>();
+                param.signedness = t[4].cast<std::string>();
+                param.packed_dimensions = t[5].cast<std::vector<Dimension>>();
+                param.unpacked_dimensions = t[6].cast<std::vector<Dimension>>();
                 return param;
               }));
 
   py::class_<Port>(m, "Port")
       .def_readonly("name", &Port::name)
       .def_readonly("direction", &Port::direction)
-      .def_readonly("type", &Port::type)
+      .def_readonly("portType", &Port::portType)
       .def_readonly("packed_dimensions", &Port::packed_dimensions)
       .def_readonly("unpacked_dimensions", &Port::unpacked_dimensions)
       .def("__repr__",
@@ -284,7 +288,7 @@ PYBIND11_MODULE(py_verible_parser, m)
           py::pickle(
               [](const Port &p)
               {
-                return py::make_tuple(p.name, p.direction, p.type, p.packed_dimensions, p.unpacked_dimensions);
+                return py::make_tuple(p.name, p.direction, p.portType, p.packed_dimensions, p.unpacked_dimensions);
               },
               [](py::tuple t)
               {
@@ -293,7 +297,7 @@ PYBIND11_MODULE(py_verible_parser, m)
                 Port port;
                 port.name = t[0].cast<std::string>();
                 port.direction = t[1].cast<std::string>();
-                port.type = t[2].cast<std::string>();
+                port.portType = t[2].cast<std::string>();
                 port.packed_dimensions = t[3].cast<std::vector<Dimension>>();
                 port.unpacked_dimensions = t[4].cast<std::vector<Dimension>>();
                 return port;
@@ -350,6 +354,10 @@ PYBIND11_MODULE(py_verible_parser, m)
   py::class_<SysVerilog>(m, "SysVerilog")
       .def_readonly("modules", &SysVerilog::modules)
       .def_readonly("configurations", &SysVerilog::configurations)
+      .def("topModule", &SysVerilog::topModule)
+      .def("undefinedCells", &SysVerilog::undefinedCells)
+      .def("undefinedInstanceCells", &SysVerilog::undefinedInstanceCells)
+      .def("buildOrder", &SysVerilog::buildOrder)
       .def("__repr__", [](const SysVerilog &sv)
            {
             std::stringstream stream;

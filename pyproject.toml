@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py_verible_parser"
+version = "0.1.0"
+description = "A c++ version of verible system verilog parser to python"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "George Michael", email = "george.michael@cirrus.com" },
+]
+
+

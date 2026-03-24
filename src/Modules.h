@@ -44,6 +44,11 @@ struct Module
         return os;
     }
 
+    bool operator<(const Module &other) const
+    {
+        return name < other.name;
+    }
+
     void makeModule(const Symbol &module)
     {
         name = std::string(GetModuleName(module)->get().text());
@@ -139,5 +144,17 @@ struct Module
             const std::string_view dependency_name = StringSpanOfSymbol(*type_id_node);
             instanceCells.insert(std::string(dependency_name));
         }
+    }
+
+    bool areAllInstancesUndefined(const std::set<std::string> &undefinedCells) const
+    {
+        for (const auto &cellName : instanceCells)
+        {
+            if (undefinedCells.count(cellName) == 0)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 };

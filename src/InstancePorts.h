@@ -33,6 +33,9 @@ struct InstancePort
         {
             portName = portName_stl->get().text();
 
+            if (!actualParanGroup)
+                return;
+
             if (!isConcat(*actualParanGroup))
             {
 

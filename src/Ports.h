@@ -1,5 +1,6 @@
 #pragma once
 
+#include "verible/verilog/CST/type.h"
 #include "verible/verilog/CST/port.h"
 #include "Dimensions.h"
 
@@ -10,9 +11,34 @@ struct Port
 {
     std::string name;
     std::string direction;
-    std::string type;
+    std::string portType;
+    std::string signedness;
     std::vector<Dimension> packed_dimensions;   // This net's packed dimensions
     std::vector<Dimension> unpacked_dimensions; // This net's unpacked
+
+    static const verible::SyntaxTreeNode *
+    GetDataTypeFromPortDeclaration(const Symbol &symbol)
+    {
+        return verible::GetSubtreeAsNode(
+            symbol,
+            verilog::NodeEnum::kPortDeclaration,
+            2,
+            verilog::NodeEnum::kDataType);
+    }
+
+    static const verible::SyntaxTreeNode *
+    GetTypeFromPortDeclaration(const Symbol &symbol)
+    {
+        const verible::SyntaxTreeNode *data_type_node =
+            GetDataTypeFromPortDeclaration(symbol);
+        if (!data_type_node)
+            return nullptr;
+        return verible::GetSubtreeAsNode(
+            *data_type_node,
+            verilog::NodeEnum::kDataType,
+            1,
+            verilog::NodeEnum::kDataTypePrimitive);
+    }
 
     void makePort(const SyntaxTreeNode &port_node)
     {
@@ -28,6 +54,11 @@ struct Port
         if (!dir_leaf || !id_leaf)
             return;
 
+        const auto &port_type_symbol = GetTypeFromPortDeclaration(port_node);
+        portType = port_type_symbol
+                       ? std::string(StringSpanOfSymbol(*port_type_symbol))
+                       : "";
+
         direction = dir_leaf->get().text();
         name = id_leaf->get().text();
         packed_dimensions =
@@ -38,7 +69,6 @@ struct Port
 
     static void printPort(std::ostream &os, const Port &port)
     {
-
         os << port.name;
 
         if (!port.packed_dimensions.empty())
